@@ -1,0 +1,6 @@
+numpy
+scipy
+jax
+cma
+# optional, for search/smooth on Apple silicon
+mlx

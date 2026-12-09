@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" font-family="IBM Plex Mono, Menlo, monospace" font-size="12">
+  <title>Smallest number of faces claimed by each participant on Left to Solve in the course of 7 December 2026, as a step chart over the time of day</title>
+  <rect width="960" height="420" fill="#ffffff"/>
+  <text x="60" y="30" font-size="14" font-weight="600" fill="#1a1a1a">Faces of the smallest body claimed by each participant, 7 December 2026</text>
+  <text x="60" y="50" fill="#6b6b6b">off the scale: 56,946 (September), 23,294 and 8,368 (02:15), 4,805 (03:28), 4,607 (05:25)</text>
+  <g stroke="#e3e0d8" stroke-width="1"><line x1="90" y1="256.7" x2="880" y2="256.7"/><line x1="90" y1="163.3" x2="880" y2="163.3"/><line x1="90" y1="70.0" x2="880" y2="70.0"/></g>
+  <line x1="90" y1="350" x2="880" y2="350" stroke="#1a1a1a" stroke-width="1"/>
+  <g fill="#6b6b6b" text-anchor="end"><text x="80" y="354.0">0</text><text x="80" y="260.7">250</text><text x="80" y="167.3">500</text><text x="80" y="74.0">750</text></g>
+  <g stroke="#1a1a1a" stroke-width="1"><line x1="90.0" y1="350" x2="90.0" y2="355"/><line x1="240.5" y1="350" x2="240.5" y2="355"/><line x1="391.0" y1="350" x2="391.0" y2="355"/><line x1="541.4" y1="350" x2="541.4" y2="355"/><line x1="691.9" y1="350" x2="691.9" y2="355"/><line x1="842.4" y1="350" x2="842.4" y2="355"/></g>
+  <g fill="#6b6b6b" text-anchor="middle"><text x="90.0" y="372">02:00</text><text x="240.5" y="372">06:00</text><text x="391.0" y="372">10:00</text><text x="541.4" y="372">14:00</text><text x="691.9" y="372">18:00</text><text x="842.4" y="372">22:00</text></g>
+  <text x="880" y="396" text-anchor="end" fill="#6b6b6b">time of day (CET); proved lower bound: 6 faces</text>
+  <circle cx="115.1" cy="86.8" r="4" fill="#ffffff" stroke="#6b6b6b" stroke-width="1.6"/>
+  <text x="125.1" y="90.8" fill="#6b6b6b" text-anchor="start">705 magnusbjorklof</text>
+  <circle cx="315.1" cy="226.4" r="4" fill="#ffffff" stroke="#6b6b6b" stroke-width="1.6"/>
+  <text x="307.1" y="246.4" fill="#6b6b6b" text-anchor="end">Interne52105110 331</text>
+  <path d="M417.9,104.7 H609.8 V303.7 H868.7 V306.7 H880.0" fill="none" stroke="#6b6b6b" stroke-width="2" stroke-dasharray="7 4"/>
+  <g fill="#ffffff" stroke="#6b6b6b" stroke-width="1.6"><circle cx="417.9" cy="104.7" r="4"/><circle cx="609.8" cy="303.7" r="4"/><circle cx="868.7" cy="306.7" r="4"/></g>
+  <path d="M303.8,221.6 H335.2 V239.1 H350.2 V245.1 H471.8 V249.2 H518.2 V278.3 H552.7 V279.8 H880.0" fill="none" stroke="#6b6b6b" stroke-width="2"/>
+  <g fill="#6b6b6b"><circle cx="303.8" cy="221.6" r="4"/><circle cx="335.2" cy="239.1" r="4"/><circle cx="350.2" cy="245.1" r="4"/><circle cx="471.8" cy="249.2" r="4"/><circle cx="518.2" cy="278.3" r="4"/><circle cx="552.7" cy="279.8" r="4"/></g>
+  <path d="M528.9,250.7 H661.8 V304.1 H880.0" fill="none" stroke="#1a1a1a" stroke-width="2.6"/>
+  <g fill="#1a1a1a"><circle cx="528.9" cy="250.7" r="4.5"/><circle cx="661.8" cy="304.1" r="4.5"/></g>
+  <text x="427.9" y="96.7" fill="#6b6b6b" text-anchor="start" font-weight="400">futurum-dev 657</text>
+  <text x="297.8" y="212.6" fill="#6b6b6b" text-anchor="end" font-weight="400">Oceanswave 344</text>
+  <text x="411.0" y="237.1" fill="#6b6b6b" text-anchor="middle" font-weight="400">281</text>
+  <text x="510.2" y="294.3" fill="#6b6b6b" text-anchor="end" font-weight="400">192, 13:23</text>
+  <text x="886.0" y="283.8" fill="#6b6b6b" text-anchor="start" font-weight="400">188</text>
+  <text x="601.8" y="321.7" fill="#6b6b6b" text-anchor="end" font-weight="400">124, 15:49</text>
+  <text x="536.9" y="228.7" fill="#1a1a1a" text-anchor="start" font-weight="600">266, mine</text>
+  <text x="536.9" y="243.7" fill="#1a1a1a" text-anchor="start" font-weight="600">13:40</text>
+  <text x="675.8" y="267.8" fill="#1a1a1a" text-anchor="start" font-weight="600">123, mine, 17:12</text>
+  <text x="862.7" y="336.7" fill="#6b6b6b" text-anchor="end" font-weight="400">116, 22:42</text>
+  <line x1="673.8" y1="263.8" x2="665.8" y2="299.1" stroke="#1a1a1a" stroke-width="1"/>
+</svg>

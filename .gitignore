@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+runs/
+upstream/
+*.out
+.DS_Store
