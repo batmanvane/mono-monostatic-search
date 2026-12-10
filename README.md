@@ -25,10 +25,31 @@ decided what counted as done, and checked results against the exact verifier.
 - **123:** one face removed from the 124-face body of futurum-dev (pull request #222345). The shape is their work;
   the contribution is one face.
 - **Context:** both were overtaken the same day; futurum-dev reached 116 faces at 22:42 (pull request #224987).
-  As of 9 December no valid body with fewer than 116 faces is known to us.
+  As of 10 December no valid body with fewer than 116 faces is known to us.
 
 Every claim is certified by a `run.py` that rebuilds the body from integer half-spaces and checks all equilibria in
 exact integer and rational arithmetic (`search/make_submission.py`, `search/verifier_template.py`).
+
+## Three days later
+
+*Added on 10 December.* Since then the agent has searched for a smaller body for three days on my computer, and it
+has not found one. What it found is why the searches stop. Every body below 116 faces that comes close has the same
+flaw: one extra point on its rounded end on which it could balance, a hill about a millionth of the body's size
+high. The searches can make it flatter and flatter, and they can take away faces elsewhere while carrying it along,
+down to 90 faces, but they cannot make it go away.
+
+I suggested looking at it the way I look at sloppy models in parameter estimation, where some directions in
+parameter space matter a million times more than others. That described it well. Near these bodies the conditions
+react over six orders of magnitude, and a step that removes the hill to first order is eaten up at second order by
+the conditions around it. A solver with second derivatives gets closer, but it creeps towards the threshold and does
+not cross it. Two other ideas failed as well: flipping the edge on which the hill sits, and taking the equilibria
+with respect to a point near the centre of mass and moving that point in step by step. The last one gave the
+clearest number. Bodies with 115 faces, taken from the 116-face body, would work if their centre of mass were about
+a two-thousandth of their length elsewhere, and for these bodies that is a long way.
+
+So within this family of long bodies 116 looks like a wall. The agent is now looking at a different family, shadows
+of four-dimensional polytopes. The details of every attempt are under
+[What we tried, and what happened](#what-we-tried-and-what-happened).
 
 ## Gallery
 
