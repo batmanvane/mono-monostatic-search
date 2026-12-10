@@ -116,11 +116,45 @@ The search therefore runs on the CPU in float64.
 - *Rigorous proof:* a box-cover certificate would need about 1e8 boxes for a tiny neighbourhood of one case, so it is
   infeasible under the platform's 10-minute check.
 
-**Running now:** an evolutionary search with repair (`evolve.py`).
+**Evolutionary search** (`evolve.py`, 9–10 December, about 15,000 children over 14 hours)
 - Selection: NSGA-II on face count, violation and degeneracy.
 - Operators: remove, insert and swap planes, and a step along the reverse-mode (adjoint) gradient. Through the
   centroid that step moves planes far from the defect as well.
 - Repair: local CMA-ES after every step.
+- Result: new valid variants with 116–119 faces, nothing below 116. The near-feasible front is flat: bodies with 90
+  to 114 faces all reach a violation of about 4e-6, and every one of them has the same defect, one extra shallow
+  local maximum of the distance (depth about 1e-6, at about 0.7 of the largest radius). The defect costs almost
+  nothing to carry, so a lower face count on that front is not progress.
+
+**Looking at it locally** (10 December)
+- *Jacobian* (`localpca.py`): at a near-feasible 110-face body, 164 constraints are nearly active in 330 parameters.
+  Their Jacobian has full rank and is sloppy (singular values from 12 down to 5e-6); 90 % of its energy lies in 58
+  directions.
+- *Linear versus true:* the linear model says the defect can be removed with a step of 1e-4 of the body size, with a
+  margin of about +5e-7. After the real step the margins are −2e-7 to −5e-6: the second-order terms of the other
+  constraints eat the first-order gain.
+- *Second-order solver* (`sqp.py`): trust region with the exact Hessian of the Lagrangian from JAX. It needs
+  hull-validity constraints, O(1) scaling and a fixed minimum edge length, otherwise it exploits the frozen
+  combinatorics. With them it improves steadily, but approaches the threshold from below (90 faces: from −1.2e-6 to
+  −5.9e-8) without crossing it.
+
+**Changing the point of view** (10 December; the list of ideas is in [`search/IDEAS.md`](search/IDEAS.md))
+- *Through the degeneracy* (`edgeflip.py`): the optimisers collapse an edge onto the threshold. Flipping that edge
+  to the other combinatorial type removed one of the two defect vertices in about 2,350 of 7,000 variants. The
+  remaining one sits exactly on the threshold and no solver moves it off.
+- *Homotopy in the reference point* (`homotopy.py`, `homremove.py`): equilibria taken with respect to a point near
+  the centroid instead of the centroid itself.
+  - Off-centre the problem is easy: sphere-like bodies with 20 faces are valid with the point half the body size
+    away. Pulled towards the centroid they fall into the sphere-like degenerate state.
+  - The near-feasible bodies stay invalid even when the point may roam a box of 0.3 of the body size: the defect
+    belongs to the shape, not to the centroid condition.
+  - From the valid 116-face body, 19 of the 115 single removals become valid with the point 0.13 % of the size off
+    the centroid. Pulling it in stalls for all of them at about 0.05 %, and at the true centroid those bodies have
+    67 resting faces. For these bodies of thin strips, a tiny shift of the centroid is a long way.
+
+**Running now:** bodies as shadows of four-dimensional polytopes with few facets (`shadow4d.py`). A 4D polytope
+with m facets casts a 3D shadow with up to about m² faces, so 4m numbers describe a coupled family of shapes that the
+searches above never visit.
 
 ## What we take from it
 
@@ -131,6 +165,9 @@ The search therefore runs on the CPU in float64.
   equilibria onto the threshold (a collapsing edge or nearly coincident faces), or flatten the whole body towards a
   sphere where all margins are zero. Local and population searches reliably end there. Getting past the threshold
   needs structural changes, not smaller steps.
+- **Why 116 holds:** every route that starts from the long family (local, population, second order, edge flips,
+  homotopy) ends at the same wall. Within that family 116 looks like a robust local minimum; fewer faces probably
+  need a different family of shapes.
 - **The planar case** is impossible both smooth and polygonal: every uniform convex plate has at least two stable and
   two unstable positions (Domokos, Papadopoulos, Ruina 1994). In space it is possible, but only with small tilt, which
   is what makes it expensive in faces.
